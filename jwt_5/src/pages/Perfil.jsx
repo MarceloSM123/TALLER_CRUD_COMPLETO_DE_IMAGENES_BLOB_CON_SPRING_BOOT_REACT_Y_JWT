@@ -7,8 +7,9 @@ import { API_BASE_URL } from "../config/apiConfig";
 function Perfil() {
     const [datosPerfil, setDatosPerfil] = useState(null);
     const [error, setError] = useState('');
-    const {token, logout } = useAuth();
+    const { token, logout } = useAuth();
     const navigate = useNavigate();
+
     useEffect(() => {
         const cargarPerfil = async () => {
             try {
@@ -40,7 +41,7 @@ function Perfil() {
                 }
             });
         } catch (err) {
-            console.log('Error de red al intentar revocar el token'+ err.message);
+            console.log('Error de red al intentar revocar el token' + err.message);
         }
         logout();
         navigate('/login');
@@ -51,7 +52,7 @@ function Perfil() {
             <div>
                 <h2>Perfil de Usuario</h2>
                 <button onClick={manejarLogOut}>Cerrar Sesión</button>
-                <button onClick={() => navigate('/vehiculos')}>gestionar Vehiculos</button>
+                <button onClick={() => navigate('/gestion')}>📚 Gestionar Libros</button>
             </div>
 
             {error && <p>{error}</p>}
@@ -65,8 +66,7 @@ function Perfil() {
                 </div>
             )}
         </div>
-
-    )
+    );
 }
 
 export default Perfil;
